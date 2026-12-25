@@ -1,0 +1,28 @@
+SWYNEX VLSI DESIGN INTERNSHIP — TASK 04 VALIDATION LOG
+Environment: Python reference-model checks (not Vivado / not an HDL simulator)
+Input basis: supplied synthetic practice-data-2.csv
+
+1) NORMAL CASE
+Input case: T08 | reset=0 enable=1 input_a=1 input_b=1
+Expected: 1 (from supplied practice data)
+Observed: 1 (Python reference model)
+Result: PASS
+
+2) MISSING-INPUT CASE
+Input: reset=0 enable=1 input_a=1 input_b=<missing>
+Expected: reject / do not evaluate an incomplete record
+Observed: REJECTED_MISSING_INPUT
+Result: PASS (input-integrity check)
+
+3) CONSTRAINT-VIOLATION CASE
+Input: reset=0 enable=1 input_a=2 input_b=1
+Constraint: reset, enable, input_a and input_b must each be binary 0 or 1
+Expected: reject non-binary input
+Observed: REJECTED_OUT_OF_RANGE
+Result: PASS (input-integrity check)
+
+NOTE:
+These are reference-model and input-validation results. No HDL simulator was available
+in this environment, so these results must not be described as a Vivado waveform run
+or physical signoff. Run rtl/tb_digital_controller.v in Vivado/XSIM if HDL simulation
+screenshots are required.

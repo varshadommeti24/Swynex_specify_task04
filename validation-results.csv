@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+V01,Normal input (supplied case T08),expected_output = 1,1 (Python reference model),PASS,evidence/validation-log.txt; data/practice-results.csv
+V02,Missing input (input_b omitted),Reject / do not evaluate,REJECTED_MISSING_INPUT,PASS,evidence/validation-log.txt
+V03,Constraint violation (input_a = 2),Reject non-binary input,REJECTED_OUT_OF_RANGE,PASS,evidence/validation-log.txt

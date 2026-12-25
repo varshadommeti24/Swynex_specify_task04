@@ -1,0 +1,7 @@
+{
+  "input_rows": 16,
+  "matching_rows": 16,
+  "inferred_logic": "output_y = (~reset) & enable & input_a & input_b",
+  "hdl_simulator_executed": false,
+  "validation_cases": 3
+}
